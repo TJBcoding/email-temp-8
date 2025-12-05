@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email 6 - Last Chance Before Holidays</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            padding: 35px 20px;
+            text-align: center;
+        }
+        .header-badge {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .logo {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .urgent-banner {
+            background: #fef2f2;
+            border-top: 4px solid #dc2626;
+            border-bottom: 4px solid #dc2626;
+            padding: 25px;
+            text-align: center;
+        }
+        .urgent-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .urgent-text {
+            color: #dc2626;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+        }
+        .urgent-subtext {
+            color: #991b1b;
+            font-size: 16px;
+            margin: 0;
+        }
+        .countdown-box {
+            background: linear-gradient(135deg, #f59e42 0%, #f7b568 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+        .countdown-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .countdown-display {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .countdown-unit {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 20px;
+            border-radius: 8px;
+            min-width: 80px;
+        }
+        .countdown-number {
+            font-size: 40px;
+            font-weight: bold;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        .countdown-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .headline {
+            color: #dc2626;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+            text-align: center;
+        }
+        .intro {
+            color: #374151;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .urgency-reasons {
+            background: #fff3cd;
+            border: 2px solid #f59e42;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        .urgency-reasons-title {
+            color: #92400e;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 0 20px 0;
+            text-align: center;
+        }
+        .reason-item {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            align-items: flex-start;
+        }
+        .reason-icon {
+            color: #dc2626;
+            font-size: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .reason-text {
+            color: #4b5563;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .trust-section {
+            display: flex;
+            justify-content: space-around;
+            background: #f9fafb;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .trust-item {
+            flex: 1;
+        }
+        .trust-badge {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .trust-text {
+            color: #1e5a8e;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .trust-subtext {
+            color: #6b7280;
+            font-size: 12px;
+        }
+        .final-cta {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+        }
+        .final-cta-title {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+        }
+        .final-cta-text {
+            color: #ffffff;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 18px 45px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .guarantee {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: #dcfce7;
+            border-radius: 8px;
+        }
+        .guarantee-text {
+            color: #166534;
+            font-size: 15px;
+            font-weight: bold;
+            margin: 0;
+        }
+        .footer {
+            background: #f3f4f6;
+            padding: 25px 30px;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+        }
+        .social-links {
+            margin-bottom: 15px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 8px;
+            color: #1e5a8e;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .footer-text {
+            color: #6b7280;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+        .unsubscribe {
+            color: #9ca3af;
+            text-decoration: underline;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-badge">⚠️ FINAL NOTICE</div>
+            <div class="logo">BRIGHTSIDE TAX RELIEF</div>
+        </div>
+        
+        <!-- Urgent Banner -->
+        <div class="urgent-banner">
+            <div class="urgent-icon">⏰</div>
+            <p class="urgent-text">Last Chance Before the Holidays</p>
+            <p class="urgent-subtext">Our office closes for the holidays in just 3 weeks</p>
+        </div>
+        
+        <!-- Countdown -->
+        <div class="countdown-box">
+            <div class="countdown-title">TIME REMAINING TO RESOLVE YOUR TAX DEBT IN 2023:</div>
+            <div class="countdown-display">
+                <div class="countdown-unit">
+                    <div class="countdown-number">3</div>
+                    <div class="countdown-label">WEEKS</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-number">2</div>
+                    <div class="countdown-label">DAYS</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-number">8</div>
+                    <div class="countdown-label">HOURS</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <h1 class="headline">Don't Let Tax Debt Ruin Your Holidays</h1>
+            
+            <p class="intro">
+                The holidays should be about family and celebration—not worrying about IRS letters 
+                and collection actions. This is your last opportunity to resolve your tax situation 
+                before we close for the holidays.
+            </p>
+            
+            <div class="urgency-reasons">
+                <div class="urgency-reasons-title">Why You Must Act NOW:</div>
+                
+                <div class="reason-item">
+                    <div class="reason-icon">❗</div>
+                    <div class="reason-text">
+                        <strong>Holiday office closure:</strong> Our office will be closed Dec 22 - Jan 2. 
+                        Cases started after Dec 15 won't begin until 2024.
+                    </div>
+                </div>
+                
+                <div class="reason-item">
+                    <div class="reason-icon">❗</div>
+                    <div class="reason-text">
+                        <strong>2024 refund at risk:</strong> The IRS can seize your 2023 tax refund to 
+                        cover old debts. Resolve now to protect money you're owed.
+                    </div>
+                </div>
+                
+                <div class="reason-item">
+                    <div class="reason-icon">❗</div>
+                    <div class="reason-text">
+                        <strong>Penalties keep growing:</strong> Every month costs you more. Starting now 
+                        means less total debt to repay.
+                    </div>
+                </div>
+                
+                <div class="reason-item">
+                    <div class="reason-icon">❗</div>
+                    <div class="reason-text">
+                        <strong>Limited availability:</strong> We're at capacity and can only take 15 more 
+                        cases before the holidays. Spots are filling fast.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="trust-section">
+                <div class="trust-item">
+                    <div class="trust-badge">⭐</div>
+                    <div class="trust-text">A+ BBB Rating</div>
+                    <div class="trust-subtext">Since 2015</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-badge">🛡️</div>
+                    <div class="trust-text">500+ Clients</div>
+                    <div class="trust-subtext">Helped This Year</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-badge">✓</div>
+                    <div class="trust-text">94% Success</div>
+                    <div class="trust-subtext">Resolution Rate</div>
+                </div>
+            </div>
+            
+            <div class="final-cta">
+                <div class="final-cta-title">Start 2024 with Peace of Mind</div>
+                <p class="final-cta-text">
+                    Don't carry this burden into another year. Let us help you resolve your tax debt 
+                    so you can truly enjoy the holidays and start fresh in 2024.
+                </p>
+                <a href="#" class="cta-button">Schedule Your Consultation NOW →</a>
+            </div>
+            
+            <div class="guarantee">
+                <p class="guarantee-text">
+                    ✓ Free Consultation · ✓ No Obligation · ✓ 100% Confidential
+                </p>
+            </div>
+            
+            <p style="color: #dc2626; font-size: 15px; font-weight: bold; text-align: center; margin: 25px 0;">
+                This is your final reminder. After this, we won't be able to help you until 2024.
+            </p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="social-links">
+                <a href="#">Facebook</a> | 
+                <a href="#">LinkedIn</a> | 
+                <a href="#">Twitter</a>
+            </div>
+            <p class="footer-text">
+                <strong>Brightside Tax Relief</strong><br>
+                Helping Americans resolve tax debt since 2015
+            </p>
+            <p class="footer-text">
+                Call NOW: (555) 123-4567 · Open until 6pm EST
+            </p>
+            <p class="footer-text">
+                <a href="#" class="unsubscribe">Unsubscribe</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
